@@ -1,35 +1,36 @@
 dl {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: clamp(12px, 2vw, 28px);
+  gap: clamp(12px, 2vw, 26px);
   margin: 0;
 }
 
 dt {
   font-size: 0.875rem;
-  font-weight: 550;
+  font-weight: 560;
 }
 
 dd {
   margin: 0;
-  font: 800 clamp(1.25rem, 5vw, 1.75rem) / 1.15 var(--display);
-  font-variant-numeric: tabular-nums;
+  font: 760 clamp(1.25rem, 5vw, 1.75rem) / 1.2 var(--body);
+  letter-spacing: -0.02em;
   white-space: nowrap;
 }
 
 small {
-  font: 550 0.875rem/1 var(--body);
+  font: 560 0.875rem/1 var(--body);
+  letter-spacing: 0;
 }
 
-/* The line under each number shows how full it is. */
+/* Small cells, like the ones of a memory, show how full each number is. */
 div::after {
   content: '';
   display: block;
-  height: 6px;
-  margin-top: 6px;
-  border-radius: 3px;
+  height: 10px;
+  margin-top: 7px;
   background: linear-gradient(var(--ink), var(--ink)) no-repeat 0 / calc(var(--level) * 100%) 100%
-    color-mix(in srgb, var(--ink) 18%, transparent);
+    color-mix(in srgb, var(--ink) 14%, transparent);
+  mask: repeating-linear-gradient(90deg, #000 0 5px, transparent 0 8px);
   transition: background-size 200ms linear;
 }
 
@@ -38,5 +39,5 @@ div::after {
 }
 
 .bad::after {
-  background-image: linear-gradient(var(--alarm), var(--alarm));
+  background-image: linear-gradient(var(--accent), var(--accent));
 }

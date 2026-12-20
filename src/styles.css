@@ -1,22 +1,29 @@
 :root {
-  --ink: #17141a;
-  --paper: #ffc629;
-  --coral: #ff5a3c;
-  --alarm: #a81800;
-  --fill: rgb(255 255 255 / 62%);
-  --mark-color: #ff6a3c;
-  --display: 'Anybody Variable', 'Arial Black', sans-serif;
-  --body: 'Onest Variable', system-ui, sans-serif;
+  --ink: #170f2e;
+  --paper: #a594f7;
+  --glass: rgb(255 255 255 / 68%);
+  --solid: #ffffff;
+  --tone: rgb(96 72 214 / 14%);
+  --accent: #ff6433;
+  --on-accent: #170f2e;
+  --alarm: #bd2a00;
+  --fill: #cdc4ff;
+  --mark-color: #8d76ff;
+  --display: 'Hubot Sans Variable', 'Arial Black', sans-serif;
+  --body: 'Mona Sans Variable', system-ui, sans-serif;
   color-scheme: light;
 }
 
 /* With the lights off, the ink becomes light. */
 .dark {
-  --ink: #fff1cf;
-  --paper: #130e24;
-  --alarm: #ff9077;
-  --fill: rgb(255 198 41 / 34%);
-  --mark-color: #b3531f;
+  --ink: #f0ecff;
+  --paper: #0e0823;
+  --glass: rgb(58 43 118 / 52%);
+  --solid: #241a52;
+  --tone: rgb(176 160 255 / 18%);
+  --alarm: #ff9a78;
+  --fill: rgb(141 118 255 / 52%);
+  --mark-color: #7457ff;
 }
 
 *,
@@ -27,18 +34,19 @@
 
 body {
   margin: 0;
-  background: #ffc629;
-  font: 400 1.0625rem/1.5 var(--body);
+  background: #a594f7;
+  font: 420 1rem/1.5 var(--body);
 }
 
 h1,
 h2 {
   margin: 0;
   font-family: var(--display);
-  font-weight: 850;
-  font-stretch: 92%;
-  line-height: 0.98;
-  letter-spacing: -0.01em;
+  font-weight: 780;
+  font-stretch: 118%;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  word-spacing: 0.09em;
   text-wrap: balance;
 }
 
@@ -47,7 +55,7 @@ p {
 }
 
 :focus-visible {
-  outline: 4px solid #1f5bff;
+  outline: 3px solid var(--ink);
   outline-offset: 3px;
 }
 

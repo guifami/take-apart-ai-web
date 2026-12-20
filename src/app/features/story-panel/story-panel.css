@@ -6,15 +6,15 @@
   display: flow-root;
   min-height: calc(5 * 1.42em);
   margin: 0;
-  font-size: clamp(1.125rem, 1.65vw, 1.5rem);
-  font-weight: 520;
+  font-size: clamp(1.125rem, min(1.65vw, 2.9vh), 1.5rem);
+  font-weight: 500;
   line-height: 1.42;
 }
 
 /* The stronger the mark, the more the AI looks at the word to choose the next one. */
 .story span {
   border-radius: 5px;
-  background: color-mix(in srgb, var(--mark-color) calc(var(--mark) * 62%), transparent);
+  background: color-mix(in srgb, var(--mark-color) calc(var(--mark) * 66%), transparent);
   box-decoration-break: clone;
   transition: background 160ms;
 }
@@ -56,22 +56,21 @@ button {
   min-height: 46px;
   overflow: hidden;
   padding: 0 8px;
-  border: 3px solid var(--ink);
-  border-radius: 12px;
+  border: 0;
+  border-radius: 13px;
   background: linear-gradient(var(--fill), var(--fill)) no-repeat 0 / calc(var(--chance) * 100%)
-    100% transparent;
+    100% var(--tone);
   text-overflow: ellipsis;
   white-space: nowrap;
 }
 
 .options button:hover {
-  background-color: color-mix(in srgb, var(--ink) 12%, transparent);
+  box-shadow: inset 0 0 0 2px var(--ink);
 }
 
 small {
   font-size: 0.8125rem;
   font-weight: 500;
-  font-variant-numeric: tabular-nums;
 }
 
 .plain {
@@ -84,7 +83,7 @@ small {
 }
 
 .plain:hover {
-  text-decoration-thickness: 3px;
+  text-decoration-thickness: 2px;
 }
 
 .notice {
@@ -111,20 +110,21 @@ small {
 .heads button {
   width: 42px;
   height: 42px;
-  border: 3px solid var(--ink);
-  border-radius: 10px;
+  border: 0;
+  border-radius: 12px;
   background: var(--ink);
   color: var(--paper);
 }
 
 .heads button:hover {
-  background: var(--coral);
-  color: #17141a;
+  background: var(--accent);
+  box-shadow: none;
+  color: var(--on-accent);
 }
 
 .heads .off {
-  border-style: dashed;
   background: transparent;
+  box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--ink) 45%, transparent);
   color: var(--ink);
 }
 

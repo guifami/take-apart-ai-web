@@ -134,13 +134,13 @@ export class Pino {
 
   constructor(materials: Materials) {
     const shell = new MeshPhysicalMaterial({
-      color: '#e9e6df',
+      color: '#eceaf2',
       roughness: 0.34,
       clearcoat: 0.8,
       clearcoatRoughness: 0.12,
     });
     const coral = new MeshPhysicalMaterial({
-      color: '#ff5a3c',
+      color: '#ff5d2c',
       roughness: 0.3,
       clearcoat: 0.8,
       clearcoatRoughness: 0.15,
@@ -201,8 +201,8 @@ export class Pino {
       this.antenna.add(pin);
     }
     this.bulb = new MeshStandardMaterial({
-      color: '#ffa51f',
-      emissive: '#ff8a00',
+      color: '#ff8a4a',
+      emissive: '#ff5a1c',
       emissiveIntensity: 0.6,
       roughness: 0.3,
     });

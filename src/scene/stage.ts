@@ -111,7 +111,7 @@ export class Stage implements Show {
       MEMORIES.length * PULSES,
       new PointsMaterial({
         map: light,
-        color: new Color('#ffb03a').multiplyScalar(2),
+        color: new Color('#ff8d4a').multiplyScalar(2),
         size: 0.3,
         transparent: true,
         depthWrite: false,

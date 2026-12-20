@@ -26,8 +26,8 @@
               }
             ],
             "styles": [
-              "node_modules/@fontsource-variable/anybody/wdth.css",
-              "node_modules/@fontsource-variable/onest/index.css",
+              "node_modules/@fontsource-variable/hubot-sans/wdth.css",
+              "node_modules/@fontsource-variable/mona-sans/index.css",
               "src/styles.css"
             ]
           },

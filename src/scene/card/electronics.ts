@@ -338,7 +338,7 @@ export function makeChip(materials: Materials): ChipModel {
         new PlaneGeometry(0.262, 0.44),
         new MeshBasicMaterial({
           map: cells,
-          color: '#ffa43d',
+          color: '#ff8a3d',
           transparent: true,
           opacity: 0,
           blending: AdditiveBlending,
@@ -430,7 +430,7 @@ export function makePower(materials: Materials, phases: typeof PHASES): Group {
       new MeshStandardMaterial({
         map: painted(160, 80, (pen) => {
           pen.fillStyle = '#b9bbb8';
-          pen.font = '700 58px "Onest Variable", sans-serif';
+          pen.font = '700 58px "Mona Sans Variable", sans-serif';
           pen.textAlign = 'center';
           pen.fillText('R22', 80, 62);
         }),
@@ -454,7 +454,7 @@ export function makeCable(materials: Materials): Group {
   clip.position.set(0, 0.39, -0.06);
   group.add(socket, clip);
   const coral = materials.sleeve.clone();
-  coral.color = new Color('#ff5b3e');
+  coral.color = new Color('#ff6433');
   for (let row = 0; row < 2; row++) {
     for (let i = 0; i < 6; i++) {
       const x = -0.5 + i * 0.2;

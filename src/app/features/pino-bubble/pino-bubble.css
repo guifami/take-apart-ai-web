@@ -4,34 +4,22 @@
 
 .bubble {
   position: relative;
-  padding: 16px 18px;
-  border: 4px solid #17141a;
-  border-radius: 22px;
-  background: #fff;
-  color: #17141a;
+  padding: 18px 20px;
+  border-radius: 24px;
+  background: var(--solid);
+  color: var(--ink);
 }
 
 /* The corner that points at Pino. */
 .bubble::before {
   content: '';
   position: absolute;
-  top: -17px;
-  left: calc(var(--tail, 50%) - 13px);
-  width: 26px;
-  height: 17px;
-  background: #17141a;
-  clip-path: polygon(50% 0, 100% 100%, 0 100%);
-}
-
-.bubble::after {
-  content: '';
-  position: absolute;
-  top: -10px;
-  left: calc(var(--tail, 50%) - 9px);
-  width: 18px;
+  top: -11px;
+  left: calc(50% - 14px);
+  width: 28px;
   height: 12px;
-  background: #fff;
-  clip-path: polygon(50% 0, 100% 100%, 0 100%);
+  background: var(--solid);
+  clip-path: path('M0 12C8 12 10 0 14 0s6 12 14 12z');
 }
 
 p {
@@ -39,7 +27,7 @@ p {
 }
 
 .heard {
-  color: #5b5661;
+  color: color-mix(in srgb, var(--ink) 72%, transparent);
   font-size: 0.875rem;
 }
 
@@ -49,7 +37,7 @@ p {
 
 .said {
   font-size: 1.0625rem;
-  line-height: 1.42;
+  line-height: 1.45;
 }
 
 /* The words still to come hold their place, so the bubble never jumps. */
@@ -68,46 +56,51 @@ p {
 .choices {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
-  margin-top: 14px;
+  gap: 6px;
+  margin-top: 16px;
 }
 
 button {
   min-height: 42px;
   padding: 0 16px;
-  border: 2.5px solid #17141a;
-  border-radius: 999px;
-  background: transparent;
-  color: #17141a;
-  font: 650 0.9688rem/1.1 var(--body);
+  border: 0;
+  border-radius: 14px;
+  background: var(--tone);
+  color: var(--ink);
+  font: 620 0.9375rem/1.1 var(--body);
   cursor: pointer;
+  transition: background 160ms;
 }
 
 button:hover {
-  background: #eeedf1;
+  background: var(--fill);
 }
 
 .main {
-  background: #17141a;
-  color: #fff;
+  background: var(--accent);
+  color: var(--on-accent);
 }
 
 .main:hover {
-  background: #3a3440;
+  background: color-mix(in srgb, var(--accent) 78%, #fff);
 }
 
 form {
   display: flex;
-  margin-top: 12px;
-  padding: 4px;
-  border: 4px solid #17141a;
-  border-radius: 999px;
-  background: #fff;
+  margin-top: 8px;
+  padding: 6px;
+  border-radius: 20px;
+  background: var(--solid);
 }
 
 form:focus-within {
-  outline: 4px solid #1f5bff;
+  outline: 3px solid var(--ink);
   outline-offset: 2px;
+}
+
+form .main {
+  background: var(--ink);
+  color: var(--solid);
 }
 
 input {
@@ -116,27 +109,33 @@ input {
   padding: 0 14px;
   border: 0;
   background: none;
-  color: #17141a;
+  color: var(--ink);
   font: 450 1rem/1 var(--body);
   outline: none;
 }
 
 input::placeholder {
-  color: #5b5661;
+  color: color-mix(in srgb, var(--ink) 70%, transparent);
   opacity: 1;
 }
 
 .voice {
   min-height: 40px;
-  margin-top: 6px;
-  padding: 0 10px;
-  border: 0;
-  color: var(--ink);
+  margin-top: 4px;
+  padding: 0 14px;
+  background: none;
   text-decoration: underline;
   text-underline-offset: 4px;
 }
 
 .voice:hover {
   background: none;
-  text-decoration-thickness: 3px;
+  text-decoration-thickness: 2px;
+}
+
+@media (max-width: 899px) {
+  .bubble::before {
+    left: auto;
+    right: 46px;
+  }
 }

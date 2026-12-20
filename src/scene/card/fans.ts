@@ -76,10 +76,10 @@ function blade(): BufferGeometry {
 
 const badge = () =>
   painted(512, 512, (pen) => {
-    pen.fillStyle = '#ff5b3e';
+    pen.fillStyle = '#ff6433';
     pen.fillRect(0, 0, 512, 512);
     pen.translate(256, 256);
-    pen.fillStyle = '#fff6e6';
+    pen.fillStyle = '#ffffff';
     for (let i = 0; i < 3; i++) {
       pen.rotate((Math.PI * 2) / 3);
       pen.beginPath();

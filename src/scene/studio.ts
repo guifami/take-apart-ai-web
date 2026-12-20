@@ -20,15 +20,15 @@ import {
 import { FLOOR } from './layout';
 import { grain } from './textures';
 
-/** Under these lights it looks like the yellow of the page, #ffc629. */
-const PAPER = '#dda800';
+/** Under these lights it looks like the lilac of the page, #a594f7. */
+const PAPER = '#9385ee';
 
-/** What the metals reflect: a dark room with big softboxes and a yellow floor. */
+/** What the metals reflect: a dark room with big softboxes and a lilac floor. */
 function reflections(renderer: WebGLRenderer): Texture {
   const room = new Scene();
   const walls = new Mesh(
     new BoxGeometry(40, 22, 40),
-    new MeshBasicMaterial({ color: '#6f6a62', side: BackSide }),
+    new MeshBasicMaterial({ color: '#67637a', side: BackSide }),
   );
   room.add(walls);
   const panel = (
@@ -49,12 +49,12 @@ function reflections(renderer: WebGLRenderer): Texture {
     room.add(mesh);
   };
   panel('#ffffff', 9, 15, 9, -3, 10.5, 5);
-  panel('#fff3dd', 6, 3, 14, -18, 4, 6);
+  panel('#ffeadf', 6, 3, 14, -18, 4, 6);
   panel('#e9f1ff', 5, 3, 14, 18, 4, 2);
   panel('#ffffff', 4, 22, 2.4, 0, 8, -18);
-  panel('#17141a', 1, 9, 6, 8, 10.4, -4);
-  panel('#17141a', 1, 6, 10, -10, 4, -17);
-  panel('#d9a441', 0.55, 40, 40, 0, -10.5, 0);
+  panel('#15111f', 1, 9, 6, 8, 10.4, -4);
+  panel('#15111f', 1, 6, 10, -10, 4, -17);
+  panel('#8f7df0', 0.6, 40, 40, 0, -10.5, 0);
   const generator = new PMREMGenerator(renderer);
   const { texture } = generator.fromScene(room, 0.02);
   generator.dispose();
@@ -100,9 +100,9 @@ function backdrop(): BufferGeometry {
 export class Studio {
   readonly group = new Group();
   private readonly wall: Mesh;
-  private readonly key = new SpotLight('#fff3e2', 1, 0, 0.9, 1, 0);
+  private readonly key = new SpotLight('#fff6f0', 1, 0, 0.9, 1, 0);
   private readonly rim = new DirectionalLight('#dfe9ff', 1);
-  private readonly sky = new HemisphereLight('#fff4de', '#ffb700', 1);
+  private readonly sky = new HemisphereLight('#f4f0ff', '#8d76ff', 1);
   private readonly paper = new MeshStandardMaterial({
     color: PAPER,
     roughness: 1,
@@ -145,6 +145,6 @@ export class Studio {
     this.rim.intensity = 0.2 + 0.7 * amount;
     this.sky.intensity = 0.02 + 0.3 * amount;
     this.scene.environmentIntensity = 0.42 + 0.3 * amount;
-    this.paper.color.set('#2a1f4a').lerp(new Color(PAPER), amount);
+    this.paper.color.set('#1c1145').lerp(new Color(PAPER), amount);
   }
 }

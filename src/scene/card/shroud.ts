@@ -94,7 +94,7 @@ export function makeShroud(materials: Materials): Group {
     new MeshStandardMaterial({
       map: painted(1440, 88, (pen) => {
         pen.fillStyle = '#24262a';
-        pen.font = '800 70px "Anybody Variable", sans-serif';
+        pen.font = '800 70px "Hubot Sans Variable", sans-serif';
         pen.textBaseline = 'middle';
         pen.fillText('115.584 NÚMEROS PENSANDO', 6, 48);
       }),

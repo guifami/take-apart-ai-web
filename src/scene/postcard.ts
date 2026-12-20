@@ -16,12 +16,12 @@ export function postcard(
   canvas.width = canvas.height = side;
   const pen = canvas.getContext('2d')!;
   pen.drawImage(photo, 0, 0, side, side);
-  pen.fillStyle = dark ? '#fff1cf' : '#17141a';
-  pen.font = '850 84px "Anybody Variable", sans-serif';
+  pen.fillStyle = dark ? '#f0ecff' : '#170f2e';
+  pen.font = '850 84px "Hubot Sans Variable", sans-serif';
   pen.fillText('Desmonte uma IA', MARGIN, 122);
 
   const out = PARTS.filter((part) => removed.has(part)).map(partName);
-  pen.font = '600 30px "Onest Variable", sans-serif';
+  pen.font = '600 30px "Mona Sans Variable", sans-serif';
   const missing =
     out.length > 4 ? `${out.slice(0, 3).join(', ')} e mais ${out.length - 3}` : out.join(', ');
   pen.fillText(
@@ -30,7 +30,7 @@ export function postcard(
     side - 300,
   );
 
-  pen.font = '520 38px "Onest Variable", sans-serif';
+  pen.font = '520 38px "Mona Sans Variable", sans-serif';
   const lines: string[] = [''];
   for (const word of story.split(' ')) {
     const longer = `${lines[lines.length - 1]} ${word}`.trim();
@@ -43,7 +43,7 @@ export function postcard(
   const shown = lines.slice(-4);
   shown.forEach((line, i) => pen.fillText(line, MARGIN, side - 242 + i * 50));
 
-  pen.font = '600 28px "Onest Variable", sans-serif';
+  pen.font = '600 28px "Mona Sans Variable", sans-serif';
   pen.fillText(ADDRESS, MARGIN, side - 34);
   return canvas;
 }

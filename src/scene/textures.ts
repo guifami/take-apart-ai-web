@@ -255,7 +255,7 @@ export function boardImages(): BoardImages {
       pen.lineWidth = 5;
       const frame = (cx: number, cy: number, w: number, h: number) =>
         pen.strokeRect(x(cx - w / 2), y(cy - h / 2), w * scale, h * scale);
-      pen.font = `600 ${0.095 * scale}px "Onest Variable", sans-serif`;
+      pen.font = `600 ${0.095 * scale}px "Mona Sans Variable", sans-serif`;
       pen.textAlign = 'center';
       MEMORIES.forEach((memory, i) => {
         frame(memory.x, memory.z, memory.turned ? 0.72 : 0.9, memory.turned ? 0.9 : 0.72);
@@ -266,10 +266,10 @@ export function boardImages(): BoardImages {
         frame(phase.x, phase.z, 0.62, 0.62);
         pen.fillText(`L${i + 1}`, x(phase.x - 0.4), y(phase.z + 0.02));
       });
-      pen.font = `800 ${0.3 * scale}px "Anybody Variable", sans-serif`;
+      pen.font = `800 ${0.3 * scale}px "Hubot Sans Variable", sans-serif`;
       pen.textAlign = 'left';
       pen.fillText('DESMONTE UMA IA', x(1.28), y(1.48));
-      pen.font = `500 ${0.085 * scale}px "Onest Variable", sans-serif`;
+      pen.font = `500 ${0.085 * scale}px "Mona Sans Variable", sans-serif`;
       for (let i = 0; i < 74; i++) {
         const label = `${'RCLQU'[Math.floor(random() * 5)]}${100 + Math.floor(random() * 800)}`;
         pen.fillText(label, x(-4.6 + random() * 1.7), y(-1.8 + random() * 3.6));
@@ -282,13 +282,13 @@ export function boardImages(): BoardImages {
       width,
       height,
       layer({
-        mask: '#0d1c1b',
-        trace: '#1b3a37',
-        hole: '#050807',
+        mask: '#150d2c',
+        trace: '#33215e',
+        hole: '#060409',
         ring: '#a98a4e',
         pad: '#dcb45f',
-        print: '#e9ece6',
-        pour: '#122725',
+        print: '#eeeaff',
+        pour: '#1e1340',
       }),
     ),
     bump: painted(
@@ -380,8 +380,8 @@ export function label(lines: readonly string[], mark = true): Texture {
     pen.textAlign = 'center';
     lines.forEach((line, i) => {
       pen.font = i
-        ? '500 44px "Onest Variable", sans-serif'
-        : '800 92px "Anybody Variable", sans-serif';
+        ? '500 44px "Mona Sans Variable", sans-serif'
+        : '800 92px "Hubot Sans Variable", sans-serif';
       pen.fillText(line, width / 2, 168 + i * 78);
     });
     if (mark) {

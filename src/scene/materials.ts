@@ -23,8 +23,8 @@ export function makeMaterials() {
       bumpScale: 0.12,
     }),
     led: new MeshStandardMaterial({
-      color: '#fff3d0',
-      emissive: '#ffb52e',
+      color: '#ffe3d6',
+      emissive: '#ff6a2b',
       emissiveIntensity: 1,
       roughness: 0.4,
     }),
@@ -88,14 +88,14 @@ export function makeMaterials() {
     ceramic: new MeshStandardMaterial({ color: '#a9825c', roughness: 0.5 }),
     resin: new MeshStandardMaterial({ color: '#1c1d1f', roughness: 0.45 }),
     substrate: new MeshPhysicalMaterial({
-      color: '#17402f',
+      color: '#251a52',
       roughness: 0.42,
       clearcoat: 0.5,
       clearcoatRoughness: 0.35,
     }),
-    fiber: new MeshStandardMaterial({ color: '#39402a', roughness: 0.7 }),
+    fiber: new MeshStandardMaterial({ color: '#2c2346', roughness: 0.7 }),
     sleeve: new MeshStandardMaterial({
-      color: '#f3efe6',
+      color: '#f2effa',
       roughness: 0.8,
       bumpMap: grain(1, 40, 255, 13),
       bumpScale: 1.2,

@@ -6,8 +6,8 @@ export class ThreeTheater extends Theater {
     const [{ Stage }] = await Promise.all([
       import('./stage'),
       // The names printed on the card are drawn with these.
-      document.fonts.load('800 40px "Anybody Variable"'),
-      document.fonts.load('600 40px "Onest Variable"'),
+      document.fonts.load('800 40px "Hubot Sans Variable"'),
+      document.fonts.load('600 40px "Mona Sans Variable"'),
     ]);
     return new Stage(canvas, state, events);
   }

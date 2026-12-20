@@ -22,10 +22,6 @@ import { Frame, Scene, SceneState, Theater } from './ports/theater';
 import { Guide, REPOSITORY } from './state/guide';
 import { Workbench } from './state/workbench';
 
-/** Below this width, the panels go under the card instead of around it. */
-const WIDE = 900;
-const UNDER_THE_BUTTONS = 50;
-
 @Component({
   selector: 'app-root',
   imports: [Gauges, PartsPanel, PinoBubble, StoryPanel],
@@ -47,6 +43,7 @@ export class App implements AfterViewInit {
   private readonly window = this.document.defaultView!;
   private readonly destroyed = inject(DestroyRef);
   private readonly canvas = viewChild.required<ElementRef<HTMLCanvasElement>>('stage');
+  private readonly room = viewChild.required<ElementRef<HTMLElement>>('room');
   private readonly perch = viewChild.required<ElementRef<HTMLElement>>('perch');
   private scene: Scene | null = null;
 
@@ -126,16 +123,16 @@ export class App implements AfterViewInit {
     });
   }
 
-  /** The part of the stage where the card is free to be, beside Pino and under the buttons. */
+  /** How far the panels come into the stage on each side, and where Pino is. */
   private frame(): Frame {
     const stage = this.canvas().nativeElement.getBoundingClientRect();
     const perch = this.perch().nativeElement.getBoundingClientRect();
-    const wide = this.window.innerWidth >= WIDE;
+    const room = this.room().nativeElement.getBoundingClientRect();
     return {
-      left: 0,
-      top: UNDER_THE_BUTTONS,
-      right: (stage.right - perch.left) * (wide ? 1 : 0.5),
-      bottom: 0,
+      left: room.left - stage.left,
+      top: room.top - stage.top,
+      right: stage.right - room.right,
+      bottom: stage.bottom - room.bottom,
       perch: {
         x: perch.left - stage.left + perch.width / 2,
         y: perch.top - stage.top + perch.height / 2,

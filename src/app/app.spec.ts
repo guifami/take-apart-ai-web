@@ -177,25 +177,22 @@ describe('App', PATIENCE, () => {
     expect(state()).toMatchObject({ open: 0, dark: false });
   });
 
-  it('keeps the card in the free part of the stage, on a computer and on a phone', async () => {
+  it('tells the scene where the card is free to be and where Pino is', async () => {
     await start();
-    const box = { left: 800, right: 1000, top: 40, width: 200, height: 300 };
-    page().querySelector('canvas')!.getBoundingClientRect = () =>
-      ({ left: 0, right: 1000, top: 0 }) as DOMRect;
-    page().querySelector('.perch')!.getBoundingClientRect = () => box as DOMRect;
+    const put = (selector: string, box: Partial<DOMRect>) =>
+      (page().querySelector(selector)!.getBoundingClientRect = () => box as DOMRect);
+    put('canvas', { left: 10, right: 1010, top: 20, bottom: 820 });
+    put('.room', { left: 310, right: 710, top: 30, bottom: 520 });
+    put('.perch', { left: 810, top: 60, width: 200, height: 300 });
 
     resized();
     expect(scene.setFrame).toHaveBeenLastCalledWith({
-      left: 0,
-      top: 50,
-      right: 200,
-      bottom: 0,
+      left: 300,
+      top: 10,
+      right: 300,
+      bottom: 300,
       perch: { x: 900, y: 190, height: 300 },
     });
-
-    vi.stubGlobal('innerWidth', 390);
-    resized();
-    expect(scene.setFrame.mock.lastCall![0].right).toBe(100);
   });
 
   it('shares a picture with what the AI wrote', async () => {
