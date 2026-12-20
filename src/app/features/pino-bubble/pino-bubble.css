@@ -1,0 +1,142 @@
+:host {
+  display: block;
+}
+
+.bubble {
+  position: relative;
+  padding: 16px 18px;
+  border: 4px solid #17141a;
+  border-radius: 22px;
+  background: #fff;
+  color: #17141a;
+}
+
+/* The corner that points at Pino. */
+.bubble::before {
+  content: '';
+  position: absolute;
+  top: -17px;
+  left: calc(var(--tail, 50%) - 13px);
+  width: 26px;
+  height: 17px;
+  background: #17141a;
+  clip-path: polygon(50% 0, 100% 100%, 0 100%);
+}
+
+.bubble::after {
+  content: '';
+  position: absolute;
+  top: -10px;
+  left: calc(var(--tail, 50%) - 9px);
+  width: 18px;
+  height: 12px;
+  background: #fff;
+  clip-path: polygon(50% 0, 100% 100%, 0 100%);
+}
+
+p {
+  margin: 0;
+}
+
+.heard {
+  color: #5b5661;
+  font-size: 0.875rem;
+}
+
+.heard:not(:empty) {
+  margin-bottom: 4px;
+}
+
+.said {
+  font-size: 1.0625rem;
+  line-height: 1.42;
+}
+
+/* The words still to come hold their place, so the bubble never jumps. */
+.rest {
+  visibility: hidden;
+}
+
+.hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+.choices {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 14px;
+}
+
+button {
+  min-height: 42px;
+  padding: 0 16px;
+  border: 2.5px solid #17141a;
+  border-radius: 999px;
+  background: transparent;
+  color: #17141a;
+  font: 650 0.9688rem/1.1 var(--body);
+  cursor: pointer;
+}
+
+button:hover {
+  background: #eeedf1;
+}
+
+.main {
+  background: #17141a;
+  color: #fff;
+}
+
+.main:hover {
+  background: #3a3440;
+}
+
+form {
+  display: flex;
+  margin-top: 12px;
+  padding: 4px;
+  border: 4px solid #17141a;
+  border-radius: 999px;
+  background: #fff;
+}
+
+form:focus-within {
+  outline: 4px solid #1f5bff;
+  outline-offset: 2px;
+}
+
+input {
+  flex: 1;
+  min-width: 0;
+  padding: 0 14px;
+  border: 0;
+  background: none;
+  color: #17141a;
+  font: 450 1rem/1 var(--body);
+  outline: none;
+}
+
+input::placeholder {
+  color: #5b5661;
+  opacity: 1;
+}
+
+.voice {
+  min-height: 40px;
+  margin-top: 6px;
+  padding: 0 10px;
+  border: 0;
+  color: var(--ink);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.voice:hover {
+  background: none;
+  text-decoration-thickness: 3px;
+}

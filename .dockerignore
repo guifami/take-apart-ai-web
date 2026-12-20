@@ -1,0 +1,9 @@
+.git
+.github
+.angular
+.vscode
+coverage
+dist
+docs
+node_modules
+training

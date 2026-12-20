@@ -1,0 +1,43 @@
+<h2>Arranque uma peça</h2>
+
+<div class="memories" role="group" aria-label="Memórias">
+  <span>Memórias</span>
+  @for (memory of memories; track memory) {
+    <button
+      type="button"
+      class="memory"
+      [class.out]="bench.removed().has(memory)"
+      [attr.aria-pressed]="bench.removed().has(memory)"
+      [attr.aria-label]="'Arrancar ' + name(memory)"
+      [disabled]="bench.status() !== 'ready'"
+      (click)="toggle(memory)"
+    >
+      {{ $index + 1 }}
+    </button>
+  }
+</div>
+
+<ul>
+  @for (part of singles; track part) {
+    <li [class.out]="bench.removed().has(part)" [class.seen]="guide.focus() === part">
+      <button type="button" class="name" (click)="guide.visit(part)">{{ name(part) }}</button>
+      <button
+        type="button"
+        class="pull"
+        [attr.aria-label]="(bench.removed().has(part) ? 'Devolver ' : 'Arrancar ') + name(part)"
+        (click)="toggle(part)"
+      >
+        {{ bench.removed().has(part) ? 'Devolver' : 'Arrancar' }}
+      </button>
+    </li>
+  }
+</ul>
+
+<button
+  type="button"
+  class="fix"
+  [disabled]="!bench.removed().size && !bench.silenced().size"
+  (click)="guide.carryOut({ kind: 'restore-all' })"
+>
+  Pôr tudo de volta
+</button>

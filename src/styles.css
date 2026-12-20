@@ -1,0 +1,60 @@
+:root {
+  --ink: #17141a;
+  --paper: #ffc629;
+  --coral: #ff5a3c;
+  --alarm: #a81800;
+  --fill: rgb(255 255 255 / 62%);
+  --mark-color: #ff6a3c;
+  --display: 'Anybody Variable', 'Arial Black', sans-serif;
+  --body: 'Onest Variable', system-ui, sans-serif;
+  color-scheme: light;
+}
+
+/* With the lights off, the ink becomes light. */
+.dark {
+  --ink: #fff1cf;
+  --paper: #130e24;
+  --alarm: #ff9077;
+  --fill: rgb(255 198 41 / 34%);
+  --mark-color: #b3531f;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: #ffc629;
+  font: 400 1.0625rem/1.5 var(--body);
+}
+
+h1,
+h2 {
+  margin: 0;
+  font-family: var(--display);
+  font-weight: 850;
+  font-stretch: 92%;
+  line-height: 0.98;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+
+p {
+  text-wrap: pretty;
+}
+
+:focus-visible {
+  outline: 4px solid #1f5bff;
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+  }
+}

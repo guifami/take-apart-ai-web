@@ -1,0 +1,27 @@
+<dl>
+  <div [class.bad]="hot()" [style.--level]="bench.fever()">
+    <dt>Temperatura</dt>
+    <dd>{{ bench.health().temperature | number: '1.0-0' }} <small>°C</small></dd>
+  </div>
+  <div [class.bad]="!bench.running()" [style.--level]="bench.health().clock">
+    <dt>Velocidade</dt>
+    <dd>
+      @if (bench.running()) {
+        {{ speed() | number: '1.1-1' }} <small>palavras/s</small>
+      } @else {
+        parada
+      }
+    </dd>
+  </div>
+  <div
+    [class.bad]="(bench.accuracy() ?? 1) < 0.7"
+    [style.--level]="bench.running() ? (bench.accuracy() ?? 0) : 0"
+  >
+    <dt>Acerto da IA</dt>
+    <dd>
+      {{
+        bench.running() && bench.accuracy() !== null ? (bench.accuracy() | percent: '1.0-0') : '—'
+      }}
+    </dd>
+  </div>
+</dl>

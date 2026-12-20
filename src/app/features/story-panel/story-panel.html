@@ -1,0 +1,70 @@
+@switch (bench.status()) {
+  @case ('loading') {
+    <p class="notice" role="status">Ligando a IA…</p>
+  }
+  @case ('failed') {
+    <p class="notice" role="alert">Não consegui baixar a IA. Confira sua conexão.</p>
+    <button type="button" class="plain" (click)="bench.load()">Tentar de novo</button>
+  }
+  @case ('ready') {
+    @if (guide.focus() === 'chip') {
+      <div class="heads" role="group" aria-label="Cabeças de atenção">
+        <span>Cabeças de atenção</span>
+        @for (head of bench.attention(); track $index) {
+          <button
+            type="button"
+            [class.off]="bench.silenced().has($index)"
+            [attr.aria-pressed]="bench.silenced().has($index)"
+            [attr.aria-label]="'Desligar a cabeça ' + ($index + 1)"
+            (click)="bench.toggleHead($index)"
+            (pointerenter)="alone.set($index)"
+            (pointerleave)="alone.set(null)"
+            (focus)="alone.set($index)"
+            (blur)="alone.set(null)"
+          >
+            {{ $index + 1 }}
+          </button>
+        }
+      </div>
+    }
+
+    <p class="story" [class.dead]="!bench.running()">
+      <!-- A line break here would become a space before the punctuation. -->
+      <!-- prettier-ignore -->
+      @for (word of words(); track word.index) {{{ word.glued || $first ? '' : ' ' }}<span [style.--mark]="word.mark">{{ word.text }}</span>}
+      @if (!bench.finished()) {
+        <i aria-hidden="true"></i>
+      }
+    </p>
+
+    <div class="next">
+      @if (!bench.running()) {
+        <p class="notice">{{ stopped() }}</p>
+      } @else if (bench.finished()) {
+        <p class="notice">Fim da história.</p>
+      } @else {
+        <div class="options" role="group" aria-label="Escolha a próxima palavra">
+          @for (option of bench.options(); track $index) {
+            <button
+              type="button"
+              [style.--chance]="option.chance"
+              (click)="bench.choose(option.id)"
+            >
+              {{ option.word }}
+              <small>{{ option.chance < 0.01 ? '<1%' : (option.chance | percent: '1.0-0') }}</small>
+            </button>
+          }
+        </div>
+      }
+      <button type="button" class="plain" (click)="toggleWriting()">
+        {{
+          bench.writing()
+            ? 'Quero escolher as palavras'
+            : bench.finished()
+              ? 'Começar outra história'
+              : 'Deixar a IA escolher'
+        }}
+      </button>
+    </div>
+  }
+}

@@ -1,0 +1,42 @@
+dl {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(12px, 2vw, 28px);
+  margin: 0;
+}
+
+dt {
+  font-size: 0.875rem;
+  font-weight: 550;
+}
+
+dd {
+  margin: 0;
+  font: 800 clamp(1.25rem, 5vw, 1.75rem) / 1.15 var(--display);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+small {
+  font: 550 0.875rem/1 var(--body);
+}
+
+/* The line under each number shows how full it is. */
+div::after {
+  content: '';
+  display: block;
+  height: 6px;
+  margin-top: 6px;
+  border-radius: 3px;
+  background: linear-gradient(var(--ink), var(--ink)) no-repeat 0 / calc(var(--level) * 100%) 100%
+    color-mix(in srgb, var(--ink) 18%, transparent);
+  transition: background-size 200ms linear;
+}
+
+.bad dd {
+  color: var(--alarm);
+}
+
+.bad::after {
+  background-image: linear-gradient(var(--alarm), var(--alarm));
+}

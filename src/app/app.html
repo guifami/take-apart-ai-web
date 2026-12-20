@@ -1,0 +1,42 @@
+<header>
+  <h1>Desmonte uma IA</h1>
+  <p>Uma IA de verdade roda nesta placa. Arranque uma peça e veja o que acontece com ela.</p>
+</header>
+
+<section class="stage" aria-label="A placa">
+  <canvas #stage [class.raised]="raised()" aria-hidden="true"></canvas>
+  <div class="perch" #perch></div>
+  @if (flat()) {
+    <p class="flat" role="status">
+      Este navegador não conseguiu desenhar a placa em 3D. A IA funciona do mesmo jeito: arranque as
+      peças pela lista.
+    </p>
+  }
+  <nav>
+    <button type="button" (click)="guide.carryOut({ kind: 'open', open: guide.open() < 1 })">
+      {{ guide.open() < 1 ? 'Separar as peças' : 'Juntar as peças' }}
+    </button>
+    <button type="button" (click)="guide.carryOut({ kind: 'lights', on: guide.dark() })">
+      {{ guide.dark() ? 'Acender a luz' : 'Apagar a luz' }}
+    </button>
+    <button type="button" class="extra" [disabled]="!raised()" (click)="share()">
+      Compartilhar
+    </button>
+    <a class="extra" [href]="repository" target="_blank" rel="noopener">Código</a>
+  </nav>
+</section>
+
+<div class="desk">
+  <app-pino-bubble />
+  <main>
+    <app-gauges />
+    <app-story-panel />
+  </main>
+  <aside>
+    <app-parts-panel />
+  </aside>
+  <p class="more">
+    <button type="button" [disabled]="!raised()" (click)="share()">Compartilhar</button>
+    <a [href]="repository" target="_blank" rel="noopener">Código no GitHub</a>
+  </p>
+</div>

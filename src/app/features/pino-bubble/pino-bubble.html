@@ -1,0 +1,40 @@
+<div class="bubble">
+  <p class="heard">{{ guide.heard() }}</p>
+  <p class="said" aria-hidden="true">
+    {{ guide.typed() }}<span class="rest">{{ guide.text().slice(guide.typed().length) }}</span>
+  </p>
+  <p class="hidden" aria-live="polite">{{ guide.text() }}</p>
+  @if (guide.choices().length) {
+    <div class="choices">
+      @for (choice of guide.choices(); track choice.label) {
+        <button type="button" [class.main]="$first" (click)="guide.carryOut(choice.deed)">
+          {{ choice.label }}
+        </button>
+      }
+    </div>
+  }
+</div>
+
+<form (submit)="ask($event, question)">
+  <label class="hidden" for="question">Pergunte ao Pino</label>
+  <input
+    #question
+    id="question"
+    type="text"
+    autocomplete="off"
+    maxlength="120"
+    placeholder="Pergunte ao Pino"
+  />
+  <button type="submit" class="main">Perguntar</button>
+</form>
+
+@if (voice.available) {
+  <button
+    type="button"
+    class="voice"
+    [attr.aria-pressed]="guide.aloud()"
+    (click)="guide.toggleVoice()"
+  >
+    {{ guide.aloud() ? 'Calar o Pino' : 'Ouvir o Pino' }}
+  </button>
+}
